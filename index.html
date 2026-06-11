@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouve — Fitness & Baile Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #E8A5B0;
+  --pink-light: #F5D5DA;
+  --pink-pale: #FDF0F2;
+  --beige: #F2EAE1;
+  --beige-dark: #D9C9B8;
+  --brown: #4A3728;
+  --brown-light: #7A6055;
+  --white: #FFFCFA;
+  --text: #2E1F1A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  padding: 20px 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(255,252,250,0.92); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--pink-light);
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--brown); letter-spacing: 0.04em; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--brown-light); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--pink); }
+
+/* HERO */
+#inicio { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; overflow: hidden; }
+.hero-left { background: linear-gradient(145deg, var(--pink-pale) 0%, var(--beige) 100%); display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; }
+.hero-right { position: relative; overflow: hidden; }
+.hero-right img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.hero-right::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--beige) 0%, transparent 30%); }
+.hero-tag { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brown-light); border: 1px solid var(--beige-dark); border-radius: 20px; padding: 6px 16px; margin-bottom: 28px; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(48px, 6vw, 78px); font-weight: 300; line-height: 1.05; color: var(--brown); margin-bottom: 24px; }
+.hero-title em { font-style: italic; color: var(--pink); }
+.hero-sub { font-size: 16px; font-weight: 300; line-height: 1.7; color: var(--brown-light); max-width: 420px; margin-bottom: 40px; }
+.btn-primary { display: inline-block; padding: 16px 36px; background: var(--brown); color: var(--white); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 40px; transition: background 0.25s, transform 0.2s; }
+.btn-primary:hover { background: var(--pink); transform: translateY(-2px); }
+.btn-secondary { display: inline-block; padding: 16px 36px; background: transparent; color: var(--brown); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-radius: 40px; border: 1px solid var(--beige-dark); margin-left: 12px; transition: border-color 0.25s, color 0.25s; }
+.btn-secondary:hover { border-color: var(--pink); color: var(--pink); }
+
+/* SECTIONS */
+section { padding: 100px 48px; }
+.section-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); margin-bottom: 14px; display: block; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 5vw, 54px); font-weight: 300; line-height: 1.1; color: var(--brown); margin-bottom: 20px; }
+.section-title em { font-style: italic; }
+.section-sub { font-size: 15px; font-weight: 300; line-height: 1.75; color: var(--brown-light); max-width: 520px; }
+.divider { width: 60px; height: 1px; background: var(--pink-light); margin: 24px 0; }
+
+/* SOBRE MI */
+#sobre-mi { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto; }
+.about-photo { aspect-ratio: 3/4; border-radius: 4px 60px 4px 60px; overflow: hidden; }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.about-text p { font-size: 15px; line-height: 1.8; color: var(--brown-light); margin-bottom: 16px; }
+.about-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.pill { font-size: 12px; padding: 6px 16px; border-radius: 20px; border: 1px solid var(--beige-dark); color: var(--brown-light); background: var(--pink-pale); }
+
+/* CONTENIDO */
+#contenido { background: var(--beige); }
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1060px; margin: 48px auto 0; }
+.content-card { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--pink-light); transition: transform 0.25s, box-shadow 0.25s; }
+.content-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(232,165,176,0.25); }
+.content-card-img { width: 100%; height: 220px; object-fit: cover; object-position: center; display: block; }
+.content-card-body { padding: 32px 32px 36px; }
+.content-card-icon { font-size: 30px; margin-bottom: 12px; display: block; }
+.content-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--brown); margin-bottom: 10px; }
+.content-card p { font-size: 14px; line-height: 1.75; color: var(--brown-light); margin-bottom: 18px; }
+.content-card ul { list-style: none; margin-bottom: 28px; }
+.content-card ul li { font-size: 13px; color: var(--brown-light); padding: 7px 0; border-bottom: 1px solid var(--pink-pale); display: flex; align-items: center; gap: 10px; }
+.content-card ul li::before { content: '—'; color: var(--pink); font-size: 12px; flex-shrink: 0; }
+.btn-card { display: inline-block; padding: 13px 28px; background: var(--brown); color: var(--white); font-size: 12px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; border-radius: 40px; transition: background 0.25s, transform 0.2s; cursor: pointer; border: none; }
+.btn-card:hover { background: var(--pink); transform: translateY(-2px); }
+
+/* FRASE */
+.frase-wrap { max-width: 1060px; margin: 64px auto 0; text-align: center; padding: 52px 48px; background: var(--brown); border-radius: 24px; position: relative; overflow: hidden; }
+.frase-wrap::before { content: '"'; position: absolute; top: -20px; left: 32px; font-family: 'Cormorant Garamond', serif; font-size: 180px; font-weight: 300; color: rgba(255,255,255,0.05); line-height: 1; }
+.frase-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 3vw, 34px); font-style: italic; font-weight: 300; color: var(--white); line-height: 1.5; position: relative; z-index: 1; }
+.frase-text em { color: var(--pink-light); font-style: normal; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(46,31,26,0.7); z-index: 999; backdrop-filter: blur(4px); overflow-y: auto; padding: 40px 20px; }
+.modal-overlay.open { display: flex; justify-content: center; align-items: flex-start; }
+.modal { background: var(--white); border-radius: 24px; max-width: 860px; width: 100%; padding: 0; overflow: hidden; position: relative; }
+.modal-close { position: absolute; top: 20px; right: 24px; background: none; border: none; font-size: 24px; color: var(--brown-light); cursor: pointer; z-index: 10; line-height: 1; }
+.modal-close:hover { color: var(--pink); }
+.modal-hero { background: linear-gradient(135deg, var(--pink-pale), var(--beige)); padding: 48px 48px 36px; }
+.modal-hero h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--brown); margin-bottom: 8px; }
+.modal-hero h2 em { font-style: italic; color: var(--pink); }
+.modal-hero p { font-size: 15px; color: var(--brown-light); line-height: 1.7; max-width: 520px; }
+.modal-body { padding: 40px 48px; }
+
+/* TRANSFORMACIONES en modal */
+.modal-section-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--brown); margin-bottom: 20px; }
+.modal-section-title em { font-style: italic; }
+.transf-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+.transf-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--pink-light); }
+.transf-imgs { display: grid; grid-template-columns: 1fr 1fr; height: 160px; position: relative; }
+.transf-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-style: italic; color: var(--brown-light); }
+.transf-ph.before { background: linear-gradient(135deg, #e8e0d8, #d9c9b8); }
+.transf-ph.after { background: linear-gradient(135deg, var(--pink-light), var(--pink)); }
+.transf-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.transf-label { position: absolute; bottom: 8px; font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(74,55,40,0.7); color: white; padding: 2px 8px; border-radius: 10px; }
+.transf-label.before-label { left: 8px; }
+.transf-label.after-label { right: 8px; }
+.transf-arrow { text-align: center; padding: 8px 0 4px; font-size: 16px; color: var(--pink); }
+.transf-body { padding: 10px 14px 14px; }
+.transf-name { font-size: 12px; font-weight: 500; color: var(--brown); margin-bottom: 2px; }
+.transf-plan { font-size: 10px; color: var(--pink); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+.transf-quote { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic; color: var(--brown-light); line-height: 1.5; }
+
+/* GUÍA SEMANAS */
+.weeks-wrap { margin-bottom: 40px; }
+.week-card { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start; margin-bottom: 16px; }
+.week-num { width: 56px; height: 56px; border-radius: 50%; background: var(--brown); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.week-num span:first-child { font-size: 9px; font-weight: 500; color: var(--pink-light); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+.week-num span:last-child { font-size: 18px; font-weight: 300; color: var(--white); font-family: 'Cormorant Garamond', serif; line-height: 1; }
+.week-content { background: var(--pink-pale); border-radius: 14px; padding: 16px 20px; border-left: 3px solid var(--pink); }
+.week-content h4 { font-size: 13px; font-weight: 500; color: var(--brown); margin-bottom: 4px; }
+.week-content p { font-size: 13px; color: var(--brown-light); line-height: 1.6; }
+.week-content .week-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.week-tag { font-size: 10px; padding: 3px 10px; border-radius: 12px; background: var(--pink-light); color: var(--brown); }
+
+.modal-cta { text-align: center; padding: 32px; background: var(--brown); border-radius: 16px; margin-top: 8px; }
+.modal-cta p { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; color: var(--pink-light); margin-bottom: 20px; }
+.modal-cta a { display: inline-block; padding: 14px 40px; background: var(--pink); color: var(--white); font-size: 13px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; border-radius: 40px; transition: background 0.25s; }
+.modal-cta a:hover { background: var(--pink-light); color: var(--brown); }
+
+/* PLANES */
+#planes { background: var(--white); }
+.plans-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; max-width: 1000px; margin: 48px auto 0; }
+.plan-card { border-radius: 20px; padding: 36px 28px; border: 1px solid var(--pink-light); background: var(--pink-pale); transition: transform 0.25s; }
+.plan-card:hover { transform: translateY(-4px); }
+.plan-card.featured { background: var(--brown); border-color: var(--brown); transform: scale(1.04); }
+.plan-card.featured:hover { transform: scale(1.04) translateY(-4px); }
+.plan-badge { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; background: var(--pink-light); color: var(--brown); margin-bottom: 20px; }
+.plan-card.featured .plan-badge { background: var(--pink); color: var(--white); }
+.plan-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--brown); margin-bottom: 4px; }
+.plan-card.featured .plan-name { color: var(--white); }
+.plan-price { font-size: 40px; font-weight: 300; color: var(--brown); margin: 16px 0 4px; }
+.plan-card.featured .plan-price { color: var(--pink-light); }
+.plan-price span { font-size: 14px; }
+.plan-period { font-size: 12px; color: var(--brown-light); margin-bottom: 24px; }
+.plan-card.featured .plan-period { color: var(--beige-dark); }
+.plan-features { list-style: none; margin-bottom: 32px; }
+.plan-features li { font-size: 13px; color: var(--brown-light); padding: 8px 0; border-bottom: 1px solid var(--pink-light); display: flex; align-items: center; gap: 10px; }
+.plan-card.featured .plan-features li { color: var(--beige); border-color: rgba(255,255,255,0.1); }
+.plan-features li::before { content: '✓'; color: var(--pink); font-size: 12px; font-weight: 600; }
+.plan-card.featured .plan-features li::before { color: var(--pink-light); }
+.btn-plan { display: block; text-align: center; padding: 14px; border-radius: 40px; font-size: 13px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; border: 1px solid var(--brown); color: var(--brown); background: transparent; }
+.btn-plan:hover { background: var(--brown); color: var(--white); }
+.plan-card.featured .btn-plan { background: var(--pink); border-color: var(--pink); color: var(--white); }
+.plan-card.featured .btn-plan:hover { background: var(--pink-light); border-color: var(--pink-light); color: var(--brown); }
+
+/* TESTIMONIOS */
+#portfolio { background: var(--beige); }
+.testi-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; max-width: 1000px; margin: 48px auto 0; }
+.testi-card { background: var(--white); border-radius: 16px; padding: 32px 28px; border: 1px solid var(--pink-light); }
+.testi-stars { color: var(--pink); font-size: 14px; margin-bottom: 16px; letter-spacing: 3px; }
+.testi-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.6; color: var(--brown); margin-bottom: 20px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--pink-light), var(--beige-dark)); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; color: var(--brown); }
+.testi-name { font-size: 13px; font-weight: 500; color: var(--brown); }
+.testi-plan { font-size: 11px; color: var(--brown-light); }
+
+/* CONTACTO */
+#contacto { background: var(--pink-pale); }
+.contact-wrap { max-width: 600px; margin: 0 auto; text-align: center; }
+.contact-form { display: flex; flex-direction: column; gap: 16px; text-align: left; margin-top: 48px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown-light); }
+.form-group input, .form-group textarea, .form-group select { padding: 14px 16px; border: 1px solid var(--beige-dark); border-radius: 10px; background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); outline: none; transition: border-color 0.2s; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--pink); }
+.form-group textarea { resize: vertical; min-height: 120px; }
+.btn-submit { padding: 16px; background: var(--brown); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; border: none; border-radius: 40px; cursor: pointer; transition: background 0.25s, transform 0.2s; margin-top: 8px; }
+.btn-submit:hover { background: var(--pink); transform: translateY(-2px); }
+.contact-social { margin-top: 48px; display: flex; justify-content: center; gap: 24px; }
+.social-link { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown-light); text-decoration: none; padding: 10px 20px; border: 1px solid var(--beige-dark); border-radius: 20px; transition: all 0.2s; }
+.social-link:hover { border-color: var(--pink); color: var(--pink); }
+.form-success { display: none; padding: 16px; background: var(--pink-pale); border: 1px solid var(--pink); border-radius: 10px; text-align: center; font-size: 14px; color: var(--brown); margin-top: 8px; }
+
+/* FOOTER */
+footer { background: var(--brown); color: var(--beige); padding: 40px 48px; display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--pink-light); letter-spacing: 0.04em; }
+.footer-copy { font-size: 12px; color: var(--beige-dark); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 12px; color: var(--beige-dark); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--pink-light); }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.hero-left > * { animation: fadeUp 0.8s ease forwards; opacity: 0; }
+.hero-tag { animation-delay: 0.1s; }
+.hero-title { animation-delay: 0.25s; }
+.hero-sub { animation-delay: 0.4s; }
+.hero-ctas { animation-delay: 0.55s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Mouve</span>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contenido">Contenido</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#portfolio">Testimonios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-left">
+    <span class="hero-tag">Fitness & Baile Online</span>
+    <h1 class="hero-title">Muévete.<br><em>Disfrútalo.</em><br>Desde casa.</h1>
+    <p class="hero-sub">Rutinas de entrenamiento y clases de baile en un solo lugar. Sin horarios, sin desplazamientos, sin presión.</p>
+    <div class="hero-ctas">
+      <a href="#planes" class="btn-primary">Ver planes</a>
+      <a href="#contenido" class="btn-secondary">Qué incluye</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=900&q=80" alt="Chica fitness entrenando">
+  </div>
+</section>
+
+<!-- SOBRE MI -->
+<section id="sobre-mi">
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=700&q=80" alt="Chica levantando pesas">
+    </div>
+    <div class="about-text">
+      <span class="section-tag">Sobre mí</span>
+      <h2 class="section-title">El movimiento<br><em>como forma de vida</em></h2>
+      <div class="divider"></div>
+      <p>Llevo años entrenando y bailando, no como hobby ni como tendencia, sino porque es parte de quién soy. Me apasiona moverme, mejorar y compartir esa energía con los demás.</p>
+      <p>Me siento cómoda delante de las cámaras y disfruto mostrando lo que hago. No soy influencer — soy alguien con recorrido real que quiere que más gente descubra lo bien que sienta moverse.</p>
+      <p>Por eso creé Mouve: para que puedas entrenar o bailar desde casa, a tu ritmo, con un contenido que de verdad vale la pena.</p>
+      <div class="about-pills">
+        <span class="pill">Entrenamiento funcional</span>
+        <span class="pill">Baile</span>
+        <span class="pill">Fitness en casa</span>
+        <span class="pill">Comunidad online</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENIDO -->
+<section id="contenido">
+  <div style="max-width:1060px;margin:0 auto;">
+    <span class="section-tag">Qué ofrezco</span>
+    <h2 class="section-title">Dos mundos,<br><em>una suscripción</em></h2>
+    <p class="section-sub">Cada disciplina tiene su propio espacio, su propia progresión y su propio ritmo. No es contenido mezclado — son dos programas reales.</p>
+    <div class="content-grid">
+
+      <div class="content-card">
+        <img class="content-card-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80" alt="Rutinas de entrenamiento">
+        <div class="content-card-body">
+          <span class="content-card-icon">🏋️‍♀️</span>
+          <h3>Rutinas de Entrenamiento</h3>
+          <p>Programas de fitness funcional desde casa, sin equipamiento. Con progresión real y enfoque en fuerza, movilidad y resistencia.</p>
+          <ul>
+            <li>Nueva rutina cada semana</li>
+            <li>Vídeos demostrativos para cada ejercicio</li>
+            <li>Enfoque en movilidad y resistencia</li>
+            <li>Seguimiento del crecimiento semana a semana</li>
+            <li>Diferentes niveles de dificultad</li>
+            <li>Sin equipamiento necesario</li>
+          </ul>
+          <button class="btn-card" onclick="openModal('gym')">Únete ahora — desde 9€/mes</button>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <img class="content-card-img" src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=800&q=80" alt="Clases de baile jóvenes">
+        <div class="content-card-body">
+          <span class="content-card-icon">💃</span>
+          <h3>Clases de Baile</h3>
+          <p>Clases pensadas para disfrutar moviéndose, no para competir. Para soltar el cuerpo y descubrir el placer del baile sin presión.</p>
+          <ul>
+            <li>Nueva clase cada semana</li>
+            <li>Vídeos demostrativos paso a paso</li>
+            <li>Estilos variados</li>
+            <li>Para todos los niveles</li>
+            <li>Sin presión de rendimiento</li>
+            <li>Acceso al historial completo</li>
+          </ul>
+          <button class="btn-card" onclick="openModal('baile')">Únete ahora — desde 9€/mes</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="frase-wrap">
+      <p class="frase-text">Te ayudo a cuidar tu cuerpo, fortalecer tu mente<br>y <em>disfrutar del camino hacia tu mejor versión</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section id="planes">
+  <div style="max-width:1000px;margin:0 auto;text-align:center;">
+    <span class="section-tag">Suscripción</span>
+    <h2 class="section-title">Elige tu <em>plan</em></h2>
+    <p class="section-sub" style="margin:0 auto;">Paga solo lo que usas. Cambia de plan cuando quieras.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <span class="plan-badge">Solo Fitness</span>
+        <div class="plan-name">Plan Gym</div>
+        <div class="plan-price">9<span>€</span></div>
+        <div class="plan-period">al mes</div>
+        <ul class="plan-features">
+          <li>1 rutina nueva por semana</li>
+          <li>Historial completo</li>
+          <li>Diferentes niveles</li>
+          <li>Comunidad privada</li>
+        </ul>
+        <a href="#contacto" class="btn-plan">Empezar</a>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-badge">Recomendado</span>
+        <div class="plan-name">Plan Completo</div>
+        <div class="plan-price">15<span>€</span></div>
+        <div class="plan-period">al mes</div>
+        <ul class="plan-features">
+          <li>Rutinas de entrenamiento</li>
+          <li>Clases de baile</li>
+          <li>Historial completo</li>
+          <li>Todos los niveles</li>
+          <li>Comunidad privada</li>
+          <li>Mejor precio</li>
+        </ul>
+        <a href="#contacto" class="btn-plan">Empezar</a>
+      </div>
+      <div class="plan-card">
+        <span class="plan-badge">Solo Baile</span>
+        <div class="plan-name">Plan Baile</div>
+        <div class="plan-price">9<span>€</span></div>
+        <div class="plan-period">al mes</div>
+        <ul class="plan-features">
+          <li>1 clase nueva por semana</li>
+          <li>Historial completo</li>
+          <li>Estilos variados</li>
+          <li>Comunidad privada</li>
+        </ul>
+        <a href="#contacto" class="btn-plan">Empezar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="portfolio">
+  <div style="max-width:1000px;margin:0 auto;">
+    <span class="section-tag">Testimonios</span>
+    <h2 class="section-title">Lo que dicen<br><em>mis suscriptoras</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Llevo 3 meses con el plan completo y es lo mejor que he hecho. Las clases de baile son súper divertidas y las rutinas me han cambiado el cuerpo."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div><div class="testi-name">Laura M.</div><div class="testi-plan">Plan Completo</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Por fin una plataforma donde no me aburro. El baile no tiene nada que ver con las academias, es para disfrutar y se nota."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><div class="testi-name">Sara G.</div><div class="testi-plan">Plan Baile</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"La progresión se nota de verdad. Cada semana un poco más fuerte, un poco más constante."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Andrea P.</div><div class="testi-plan">Plan Gym</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-wrap">
+    <span class="section-tag">Contacto</span>
+    <h2 class="section-title">¿Tienes<br><em>alguna pregunta?</em></h2>
+    <p class="section-sub" style="margin:0 auto;">Escríbeme y te respondo lo antes posible. También puedes encontrarme en redes.</p>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="tu@email.com" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Plan de interés</label>
+        <select>
+          <option value="">Selecciona un plan</option>
+          <option>Plan Gym — 9€/mes</option>
+          <option>Plan Baile — 9€/mes</option>
+          <option>Plan Completo — 15€/mes</option>
+          <option>Solo tengo una pregunta</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="Cuéntame qué necesitas..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Enviar mensaje</button>
+      <div class="form-success" id="successMsg">¡Mensaje enviado! Te respondo pronto 🌸</div>
+    </form>
+    <div class="contact-social">
+      <a href="#" class="social-link">Instagram</a>
+      <a href="#" class="social-link">TikTok</a>
+      <a href="#" class="social-link">YouTube</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Mouve</span>
+  <span class="footer-copy">© 2026 Mouve — Fitness & Baile Online</span>
+  <div class="footer-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#planes">Planes</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hero">
+      <h2 id="modalTitle">Rutinas de <em>Entrenamiento</em></h2>
+      <p id="modalSubtitle">Todo lo que vas a conseguir con tu suscripción. Resultados reales de personas reales, y una guía de las primeras 4 semanas para que sepas exactamente qué te espera.</p>
+    </div>
+    <div class="modal-body">
+
+      <!-- TRANSFORMACIONES — solo aparecen en gym -->
+      <div id="transfSection">
+      <h3 class="modal-section-title">Transformaciones <em>reales</em></h3>
+      <div class="transf-grid">
+        <div class="transf-card">
+          <div class="transf-imgs">
+            <img class="transf-img" src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=300&q=80&fit=crop&crop=center" alt="Antes Laura">
+            <img class="transf-img" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=300&q=80&fit=crop&crop=center" alt="Después Laura">
+            <span class="transf-label before-label">Antes</span>
+            <span class="transf-label after-label">Después</span>
+          </div>
+          <div class="transf-arrow">→</div>
+          <div class="transf-body">
+            <div class="transf-name">Laura M., 28 años</div>
+            <div class="transf-plan" id="t1plan">Plan Gym · 4 meses</div>
+            <p class="transf-quote">"Nunca pensé que podría notar tanto cambio en tan poco tiempo."</p>
+          </div>
+        </div>
+        <div class="transf-card">
+          <div class="transf-imgs">
+            <img class="transf-img" src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?w=300&q=80&fit=crop&crop=center" alt="Antes Sara">
+            <img class="transf-img" src="https://images.unsplash.com/photo-1616803689943-5601631c7fec?w=300&q=80&fit=crop&crop=center" alt="Después Sara">
+            <span class="transf-label before-label">Antes</span>
+            <span class="transf-label after-label">Después</span>
+          </div>
+          <div class="transf-arrow">→</div>
+          <div class="transf-body">
+            <div class="transf-name">Sara G., 34 años</div>
+            <div class="transf-plan" id="t2plan">Plan Gym · 2 meses</div>
+            <p class="transf-quote">"Más fuerte, más ágil y con mucha más energía cada día."</p>
+          </div>
+        </div>
+        <div class="transf-card">
+          <div class="transf-imgs">
+            <img class="transf-img" src="https://images.unsplash.com/photo-1550345332-09e3ac987658?w=300&q=80&fit=crop&crop=center" alt="Antes Andrea">
+            <img class="transf-img" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=300&q=80&fit=crop&crop=center" alt="Después Andrea">
+            <span class="transf-label before-label">Antes</span>
+            <span class="transf-label after-label">Después</span>
+          </div>
+          <div class="transf-arrow">→</div>
+          <div class="transf-body">
+            <div class="transf-name">Andrea P., 31 años</div>
+            <div class="transf-plan" id="t3plan">Plan Completo · 3 meses</div>
+            <p class="transf-quote">"Cada semana un poco más fuerte. La progresión se nota de verdad."</p>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- GUÍA 4 SEMANAS -->
+      <h3 class="modal-section-title" style="margin-bottom:24px;">Tu guía de las primeras <em>4 semanas</em></h3>
+      <div class="weeks-wrap" id="weeksContent">
+        <!-- se rellena con JS -->
+      </div>
+
+      <div class="modal-cta">
+        <p>"El mejor momento para empezar es ahora"</p>
+        <a href="#planes">Ver planes y suscribirme</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const weeksGym = [
+  {
+    titulo: "Semana 1 — Activación y Base",
+    texto: "Empezamos desde cero sin presiones. Rutina de activación corporal completa para despertar músculos que llevan tiempo sin trabajarse. Sentadillas asistidas, planchas de rodillas, puentes de glúteo y estiramientos dinámicos. Duración: 30 min.",
+    tags: ["Cuerpo completo", "Baja intensidad", "30 min"]
+  },
+  {
+    titulo: "Semana 2 — Fuerza y Movilidad",
+    texto: "Introducimos trabajo de fuerza funcional con peso corporal. Zancadas, flexiones, sentadillas y trabajo de core. También incorporamos una sesión de movilidad articular para mejorar la amplitud de movimiento. Duración: 35–40 min.",
+    tags: ["Fuerza", "Core", "Movilidad", "35 min"]
+  },
+  {
+    titulo: "Semana 3 — Resistencia y Progresión",
+    texto: "Subimos un nivel. Circuitos de resistencia con series más largas y menos descanso. Trabajo cardiovascular sin impacto y enfoque en cadenas musculares posteriores. El cuerpo ya empieza a notar el cambio. Duración: 40 min.",
+    tags: ["Resistencia", "Cardio suave", "Circuito", "40 min"]
+  },
+  {
+    titulo: "Semana 4 — Consolidación y Reto",
+    texto: "La semana más completa del mes. Combinamos todo lo aprendido en una rutina de reto personal. Test de progresión para ver cuánto has avanzado desde el día 1. Termina el mes sintiéndote diferente — porque lo estás. Duración: 45 min.",
+    tags: ["Reto", "Cuerpo completo", "Test de progresión", "45 min"]
+  }
+];
+
+const weeksBaile = [
+  {
+    titulo: "Semana 1 — Ritmo y Coordinación",
+    texto: "Empezamos con los fundamentos del movimiento. Trabajo de ritmo, coordinación básica y conciencia corporal. Aprendemos los pasos base que van a aparecer en todas las clases. Sin presión, solo diversión. Duración: 30 min.",
+    tags: ["Ritmo", "Coordinación", "Principiante", "30 min"]
+  },
+  {
+    titulo: "Semana 2 — Estilos y Expresión",
+    texto: "Exploramos el primer estilo de baile del mes con una coreografía corta y accesible. Trabajamos la expresividad corporal y la conexión entre música y movimiento. Empezamos a soltar el cuerpo. Duración: 35 min.",
+    tags: ["Coreografía", "Expresión", "35 min"]
+  },
+  {
+    titulo: "Semana 3 — Fluidez y Memoria",
+    texto: "Ampliamos la coreografía de la semana anterior y añadimos combinaciones nuevas. Trabajamos la memoria muscular para que los pasos salgan solos. La clase se vuelve más larga y más completa. Duración: 40 min.",
+    tags: ["Fluidez", "Combinaciones", "Memoria muscular", "40 min"]
+  },
+  {
+    titulo: "Semana 4 — Coreografía Completa",
+    texto: "Ejecutamos la coreografía completa del mes de principio a fin. Grabación opcional para ver tu propia evolución. Celebramos el progreso — porque en un mes has pasado de los pasos base a una coreografía entera. Duración: 40 min.",
+    tags: ["Coreografía completa", "Evolución", "40 min"]
+  }
+];
+
+function openModal(tipo) {
+  const overlay = document.getElementById('modalOverlay');
+  const title = document.getElementById('modalTitle');
+  const weeks = document.getElementById('weeksContent');
+
+  const data = tipo === 'gym' ? weeksGym : weeksBaile;
+  const label = tipo === 'gym' ? 'Rutinas de' : 'Clases de';
+  const labelEm = tipo === 'gym' ? 'Entrenamiento' : 'Baile';
+
+  title.innerHTML = label + ' <em>' + labelEm + '</em>';
+
+  // Transformaciones solo en gym
+  const transfSection = document.getElementById('transfSection');
+  if (tipo === 'gym') {
+    transfSection.style.display = 'block';
+    document.getElementById('t1plan').textContent = 'Plan Gym · 4 meses';
+    document.getElementById('t2plan').textContent = 'Plan Gym · 2 meses';
+    document.getElementById('t3plan').textContent = 'Plan Completo · 3 meses';
+  } else {
+    transfSection.style.display = 'none';
+  }
+
+  weeks.innerHTML = data.map((w, i) => `
+    <div class="week-card">
+      <div class="week-num">
+        <span>Sem</span>
+        <span>${i + 1}</span>
+      </div>
+      <div class="week-content">
+        <h4>${w.titulo}</h4>
+        <p>${w.texto}</p>
+        <div class="week-tags">${w.tags.map(t => `<span class="week-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  e.target.reset();
+  setTimeout(() => msg.style.display = 'none', 4000);
+}
+</script>
+</body>
+</html>
